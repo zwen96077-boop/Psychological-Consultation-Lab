@@ -1,0 +1,47 @@
+.thinker-icon {
+  --icon-bg: var(--color-accent-beige);
+  --icon-accent: var(--color-muted-taupe);
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.thinker-icon--sm {
+  width: 48px;
+  height: 48px;
+}
+
+.thinker-icon--md {
+  width: 80px;
+  height: 80px;
+}
+
+.thinker-icon--lg {
+  width: 120px;
+  height: 120px;
+}
+
+.thinker-icon--xl {
+  width: 160px;
+  height: 160px;
+}
+
+.thinker-icon[data-thinker='jung'] {
+  --icon-bg: var(--color-jung-light);
+  --icon-accent: var(--color-jung);
+}
+
+.thinker-icon[data-thinker='adler'] {
+  --icon-bg: var(--color-adler-light);
+  --icon-accent: var(--color-adler);
+}
+
+.thinker-icon[data-thinker='freud'] {
+  --icon-bg: var(--color-freud-light);
+  --icon-accent: var(--color-freud);
+}
+
+.thinker-icon[data-thinker='lacan'] {
+  --icon-bg: var(--color-lacan-light);
+  --icon-accent: var(--color-lacan);
+}

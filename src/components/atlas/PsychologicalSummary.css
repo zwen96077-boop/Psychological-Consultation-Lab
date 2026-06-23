@@ -1,0 +1,45 @@
+.psy-summary {
+  background: var(--color-white);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-card);
+}
+
+.psy-summary__title {
+  font-size: 1.25rem;
+  margin-bottom: var(--space-md);
+}
+
+.psy-summary__body {
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+  line-height: 1.75;
+  margin-bottom: var(--space-lg);
+}
+
+.psy-summary__highlights {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.psy-summary__highlights li {
+  font-size: 0.875rem;
+  padding-left: var(--space-md);
+  position: relative;
+  color: var(--color-text);
+}
+
+.psy-summary__highlights li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-jung);
+  opacity: 0.6;
+}

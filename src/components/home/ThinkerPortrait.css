@@ -1,0 +1,16 @@
+.thinker-portrait {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.thinker-portrait__figure {
+  width: clamp(100px, 14vw, 160px);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+.thinker-portrait__figure svg {
+  width: 100%;
+  height: auto;
+}

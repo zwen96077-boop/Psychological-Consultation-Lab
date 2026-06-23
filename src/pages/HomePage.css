@@ -1,0 +1,176 @@
+.exhibition {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  grid-template-columns: 1fr;
+  min-height: calc(100vh - var(--nav-height));
+  max-height: calc(100vh - var(--nav-height));
+  overflow: hidden;
+  padding: 0 var(--space-xl);
+}
+
+.exhibition__floor {
+  position: absolute;
+  bottom: 0;
+  left: -10%;
+  right: -10%;
+  height: 42%;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, var(--color-bg) 0%, transparent 30%),
+    linear-gradient(to bottom, transparent 0%, rgba(237, 234, 228, 0.4) 100%);
+}
+
+.exhibition__floor::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 5%;
+  right: 5%;
+  height: 70%;
+  background-image:
+    linear-gradient(var(--color-divider) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-divider) 1px, transparent 1px);
+  background-size: 48px 48px;
+  transform: perspective(400px) rotateX(72deg);
+  transform-origin: bottom center;
+  opacity: 0.55;
+  mask-image: linear-gradient(to top, black 30%, transparent 100%);
+}
+
+.exhibition__hero {
+  position: relative;
+  z-index: 1;
+  padding-top: var(--space-md);
+  max-width: 520px;
+}
+
+.exhibition__label {
+  margin-bottom: var(--space-sm);
+}
+
+.exhibition__title {
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin-bottom: var(--space-sm);
+}
+
+.exhibition__subtitle {
+  font-size: clamp(0.9375rem, 1.8vw, 1.125rem);
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  max-width: 400px;
+}
+
+.exhibition__gallery {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(var(--space-md), 4vw, var(--space-3xl));
+  padding-bottom: clamp(var(--space-lg), 8vh, var(--space-3xl));
+  align-self: center;
+  width: 100%;
+}
+
+.exhibition__figure-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-xs);
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  padding: var(--space-md) var(--space-sm);
+  border-radius: var(--radius-lg);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.exhibition__figure-wrap:hover {
+  transform: translateY(-12px);
+}
+
+.exhibition__figure-wrap:hover .thinker-portrait__figure {
+  transform: scale(1.14);
+}
+
+.exhibition__figure-wrap[data-thinker='jung']:hover .thinker-portrait__figure {
+  filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.12))
+    drop-shadow(0 0 32px rgba(90, 122, 110, 0.28));
+}
+
+.exhibition__figure-wrap[data-thinker='adler']:hover .thinker-portrait__figure {
+  filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.12))
+    drop-shadow(0 0 32px rgba(139, 115, 85, 0.28));
+}
+
+.exhibition__figure-wrap[data-thinker='freud']:hover .thinker-portrait__figure {
+  filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.12))
+    drop-shadow(0 0 32px rgba(107, 79, 90, 0.28));
+}
+
+.exhibition__figure-wrap[data-thinker='lacan']:hover .thinker-portrait__figure {
+  filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.12))
+    drop-shadow(0 0 32px rgba(74, 96, 128, 0.28));
+}
+
+.exhibition__figure-wrap:hover .exhibition__name {
+  transform: translateY(-3px);
+  color: var(--color-text);
+}
+
+.exhibition__figure-wrap:hover .exhibition__room {
+  transform: translateY(-3px);
+  color: var(--color-text-secondary);
+}
+
+.exhibition__figure-wrap:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 4px;
+}
+
+.exhibition__name {
+  font-family: var(--font-heading);
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  font-weight: 600;
+  margin-top: var(--space-sm);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
+}
+
+.exhibition__room {
+  font-size: clamp(0.5625rem, 1vw, 0.6875rem);
+  color: var(--color-muted-taupe);
+  letter-spacing: 0.1em;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
+}
+
+@media (max-width: 900px) {
+  .exhibition {
+    min-height: auto;
+    max-height: none;
+    overflow: visible;
+    padding-bottom: var(--space-3xl);
+  }
+
+  .exhibition__gallery {
+    flex-wrap: wrap;
+    gap: var(--space-xl);
+    padding-bottom: var(--space-2xl);
+  }
+
+  .exhibition__floor {
+    height: 30%;
+  }
+}
+
+@media (max-width: 600px) {
+  .exhibition__gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-lg);
+  }
+}

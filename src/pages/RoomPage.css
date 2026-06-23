@@ -1,0 +1,24 @@
+.room-page {
+  min-height: calc(100vh - var(--nav-height) - 120px);
+}
+
+.room-page__back {
+  max-width: 800px;
+  margin: 0 auto var(--space-md);
+}
+
+.room-page--jung {
+  background: radial-gradient(ellipse at top, var(--color-jung-light) 0%, transparent 60%);
+}
+
+.room-page--adler {
+  background: radial-gradient(ellipse at top, var(--color-adler-light) 0%, transparent 60%);
+}
+
+.room-page--freud {
+  background: radial-gradient(ellipse at top, var(--color-freud-light) 0%, transparent 60%);
+}
+
+.room-page--lacan {
+  background: radial-gradient(ellipse at top, var(--color-lacan-light) 0%, transparent 60%);
+}
