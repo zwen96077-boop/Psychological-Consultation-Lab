@@ -1,43 +1,56 @@
-import { getThinkerPrompt } from '../prompts'
-import { getMockThinkerReply } from '../utils/mockReplies'
-
 /**
- * POST /api/chat
- * Placeholder for OpenAI conversation integration.
- *
- * Future payload:
- * { thinkerId, messages: [{ role, content }] }
+ * POST /api/chat — streams assistant reply as plain text chunks.
  */
 
-export async function sendChatMessage({ thinkerId, messages }) {
-  await new Promise((resolve) => setTimeout(resolve, 800 + Math.random() * 600))
+export async function streamChatReply({
+  characterId,
+  message,
+  history = [],
+  onChunk,
+  onDone,
+  signal,
+}) {
+  const response = await fetch('/api/chat', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ characterId, message, history }),
+    signal,
+  })
 
-  const systemPrompt = getThinkerPrompt(thinkerId)
-  const userMessage = messages[messages.length - 1]?.content ?? ''
-  const reply = getMockThinkerReply(thinkerId)
+  const contentType = response.headers.get('content-type') ?? ''
 
-  return {
-    role: 'assistant',
-    content: reply,
-    meta: {
-      thinkerId,
-      systemPromptUsed: systemPrompt.slice(0, 80) + '…',
-      userMessageLength: userMessage.length,
-      mock: true,
-    },
+  if (!response.ok) {
+    if (contentType.includes('application/json')) {
+      const data = await response.json().catch(() => ({}))
+      throw new Error(data.error ?? 'Chat request failed')
+    }
+    throw new Error('Chat request failed')
   }
-}
 
-export async function fetchChatAPI(payload) {
-  try {
-    const response = await fetch('/api/chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    })
-    if (!response.ok) throw new Error('API unavailable')
-    return response.json()
-  } catch {
-    return sendChatMessage(payload)
+  if (!response.body) {
+    throw new Error('No response body from chat API')
   }
+
+  const reader = response.body.getReader()
+  const decoder = new TextDecoder()
+  let fullText = ''
+
+  while (true) {
+    const { done, value } = await reader.read()
+    if (done) break
+
+    const chunk = decoder.decode(value, { stream: true })
+    if (!chunk) continue
+
+    fullText += chunk
+    onChunk?.(fullText)
+  }
+
+  const trimmed = fullText.trim()
+  if (!trimmed) {
+    throw new Error('Empty response from chat API')
+  }
+
+  onDone?.(trimmed)
+  return trimmed
 }

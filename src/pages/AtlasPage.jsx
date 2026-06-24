@@ -6,6 +6,7 @@ import TrajectorySection from '../components/atlas/TrajectorySection'
 import PatternTracking from '../components/atlas/PatternTracking'
 import './AtlasPage.css'
 
+
 export default function AtlasPage() {
   const [atlasData, setAtlasData] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -16,8 +17,10 @@ export default function AtlasPage() {
       .finally(() => setLoading(false))
   }, [])
 
+
   return (
     <div className="atlas page-container">
+     
       <header className="atlas__hero">
         <p className="mono-label atlas__label">System Archive</p>
         <h1 className="atlas__title">Subconscious Atlas</h1>
